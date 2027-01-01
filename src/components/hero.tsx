@@ -13,8 +13,8 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 hidden overflow-hidden sm:block"
         aria-hidden="true"
       >
-        <div className="absolute -right-10 -bottom-24 opacity-10">
-          <LogoMark size={260} />
+        <div className="absolute -right-8 -bottom-24 opacity-10">
+          <LogoMark size={210} />
         </div>
       </div>
       <div className="relative">

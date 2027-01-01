@@ -34,6 +34,9 @@ export default function AboutPage() {
       </Part>
       <Part title="立場について">
         <p>{SITE.operator}が運営しています。特定の議員・候補者・政党を、応援も批判もしません。</p>
+        <p className="mt-3">
+          サイトのマークは、合志市の花のカスミソウを、このサイトで描いたものです。市の公式のマークではありません。
+        </p>
       </Part>
       <Part title="選挙の期間">
         <p>市議会議員選挙の告示日から投票日までは、更新を止めます。間違いの訂正だけをします。</p>
