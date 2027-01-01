@@ -4,8 +4,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const OUT = path.resolve(import.meta.dirname, "../out");
-// FORK_GUIDELINES.md で表示が必須の1文だけは、除いてから調べる
-const REQUIRED = "政党チームみらいが運営しているものでもありません。";
+// FORK_GUIDELINES.md で表示が必須の1文。「このサイトについて」にだけ出し、ほかの画面に出ていたら失敗にする
+const REQUIRED = "これは政党チームみらいが運営しているものではありません";
+const REQUIRED_PAGE = path.join("about", "index.html");
 // ソースコードの公開先（ライセンスで表示が必須）だけは、アカウントの名前が入ってよい
 const SOURCE_LINK = /https:\/\/github\.com\/[\w-]+\/koshi-gikai/g;
 const BANNED = [
@@ -36,14 +37,16 @@ for (const file of files.filter((f) => /\.(html|txt|js|svg|css)$/.test(f))) {
   const own = raw.replace(SOURCE_LINK, "").toLowerCase();
   for (const word of secrets) if (own.includes(word)) problems.push(`${file}: 本人の情報`);
   if (!file.endsWith(".html")) continue;
-  if (!raw.includes(REQUIRED)) problems.push(`${file}: 必須の1文がありません`);
-  const text = raw.replaceAll(REQUIRED, "").replace(/<script[\s\S]*?<\/script>/g, "");
+  const required = file === REQUIRED_PAGE;
+  if (required && !raw.includes(REQUIRED)) problems.push(`${file}: 必須の1文がありません`);
+  const text = (required ? raw.replaceAll(REQUIRED, "") : raw).replace(/<script[\s\S]*?<\/script>/g, "");
   for (const rule of BANNED) {
     const hit = text.match(rule);
     if (hit) problems.push(`${file}: 「${hit[0]}」`);
   }
 }
 const pages = files.filter((f) => f.endsWith(".html")).length;
+if (!files.includes(REQUIRED_PAGE)) problems.push("「このサイトについて」の画面がありません");
 if (!pages) problems.push("画面が1枚もありません");
 if (problems.length) {
   console.error(problems.join("\n"));
