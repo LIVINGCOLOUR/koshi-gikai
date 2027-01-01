@@ -14,9 +14,7 @@ export function Footer() {
           </Link>
         </nav>
         <p className="mt-3">運営：{SITE.operator}</p>
-        <p>
-          合志市や合志市議会の公式サイトではありません。政党チームみらいが運営しているものでもありません。
-        </p>
+        <p>合志市や合志市議会の公式サイトではありません。</p>
         {SITE.sourceUrl && (
           <p>
             <a href={SITE.sourceUrl} className="link">
