@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
 import { BillList } from "@/components/bill-list";
+import { PendingSession } from "@/components/pending-session";
 import { Sources } from "@/components/sources";
 import { dayori, RESULTS } from "@/data/sources";
 import { SESSIONS } from "@/lib/bills";
 import { toListItem } from "@/lib/list-item";
 import { pageMeta } from "@/lib/meta";
+import { PENDING } from "@/lib/results-only";
 
 type Props = { params: Promise<{ id: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => SESSIONS.map((s) => ({ id: s.session.id }));
+export const generateStaticParams = () =>
+  [...PENDING.map((s) => s.id), ...SESSIONS.map((s) => s.session.id)].map((id) => ({ id }));
+
+const pending = (id: string) => PENDING.find((s) => s.id === id);
 
 const find = (id: string) => {
   const hit = SESSIONS.find((s) => s.session.id === id);
@@ -18,7 +23,15 @@ const find = (id: string) => {
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { session, bills } = find((await params).id);
+  const { id } = await params;
+  const early = pending(id);
+  if (early)
+    return pageMeta({
+      path: `/sessions/${id}/`,
+      title: `${early.plain}（${early.name}）`,
+      description: `${early.name}で採決した${early.items.length}件の結果です。`,
+    });
+  const { session, bills } = find(id);
   return pageMeta({
     path: `/sessions/${session.id}/`,
     title: `${session.plain}（${session.name}）`,
@@ -27,7 +40,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function SessionPage({ params }: Props) {
-  const { session, bills } = find((await params).id);
+  const { id } = await params;
+  const early = pending(id);
+  if (early) return <PendingSession session={early} />;
+  const { session, bills } = find(id);
   return (
     <>
       <h1 className="text-2xl sm:text-3xl">{session.plain}</h1>
