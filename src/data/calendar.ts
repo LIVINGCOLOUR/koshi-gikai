@@ -5,8 +5,6 @@ export interface Meeting {
   /** YYYY-MM-DD */
   start: string;
   end: string;
-  /** 議員別の賛否がまだなく、このサイトに載せていないとき、市の結果のページ */
-  resultUrl?: string;
 }
 
 export const MEETINGS: Meeting[] = [
@@ -15,7 +13,6 @@ export const MEETINGS: Meeting[] = [
     official: "令和8年第4回定例会",
     start: "2026-11-25",
     end: "2026-12-17",
-    resultUrl: "https://www.city.koshi.lg.jp/gikai/kiji00326062/index.html",
   },
 ];
 

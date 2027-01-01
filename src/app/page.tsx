@@ -6,6 +6,7 @@ import { Today } from "@/components/today";
 import { VoteSummary } from "@/components/votes";
 import { HERO } from "@/data/life";
 import { BILLS, LATEST, PICKUPS, SESSIONS } from "@/lib/bills";
+import { PENDING } from "@/lib/results-only";
 import { SITE } from "@/lib/site";
 import type { Bill } from "@/lib/types";
 import { isSplit } from "@/lib/votes";
@@ -31,6 +32,16 @@ export default function Home() {
             {bills.length}件を全部見る
           </Link>
         </p>
+        {PENDING.map((s) => (
+          <p key={s.id} className="mt-3">
+            <Link href={`/sessions/${s.id}/`} className="link font-bold">
+              {s.plain}の{s.items.length}件を見る
+            </Link>
+            <span className="block text-sm text-sub">
+              結果だけです。議員ごとの賛否は、まだ公開されていません。
+            </span>
+          </p>
+        ))}
       </section>
       <Find />
       <section className="mt-12">

@@ -28,14 +28,6 @@ export function Today() {
         <span className="text-sm text-sub">直近の議会　</span>
         {last.plain}（{monthDay(last.start)}〜{monthDay(last.end)}）
       </p>
-      {last.resultUrl && (
-        <p className="text-sm text-sub">
-          <a href={last.resultUrl} target="_blank" rel="noreferrer" className="link">
-            結果は市議会のページ
-          </a>
-          にあります。議員ごとの賛否は、市議会だよりに載ってから足します。
-        </p>
-      )}
     </div>
   );
 }
