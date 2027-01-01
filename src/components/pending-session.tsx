@@ -10,7 +10,7 @@ export function PendingSession({ session }: { session: Pending }) {
       <p className="mt-2 text-sub">
         {session.name}（{session.period}）。{session.items.length}件を採決しました。
       </p>
-      <p className="panel mt-4 p-4">{VOTES_LATER}くわしい説明も、そのときに足します。</p>
+      <p className="panel mt-4 p-4">{VOTES_LATER}公開されたら、くわしい説明と一緒に載せます。</p>
       {GROUPS.map((group) => {
         const rows = session.items.filter((item) => item.group === group);
         return rows.length ? (

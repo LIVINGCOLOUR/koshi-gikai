@@ -12,7 +12,7 @@ function toItem({ key, official, result, title }: ResultRow) {
 }
 
 /** 賛否がまだ載っていない議会に、かならず添える注 */
-export const VOTES_LATER = "いまは結果だけです。議員ごとの賛否は、これから入手して載せます。";
+export const VOTES_LATER = "いまは結果だけです。議員ごとの賛否は未だ未公開です。";
 
 /** 賛否がまだ載っていない議会。新しい順 */
 export const PENDING = RESULTS_ONLY.map((session) => {
