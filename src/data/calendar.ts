@@ -12,10 +12,20 @@ export interface Meeting {
 }
 
 export interface Agenda {
-  /** くらしに近いものを3つまで。「〜するか。」で終え、良い・悪いや、議員の名前は書かない */
-  items: { text: string; source: Source }[];
+  /**
+   * くらしに近いものを3つまで。先頭が大きな見出しになるので、いちばん自分の話だと感じるものを置く。
+   * text は「〜？」で終える（例：下水道代、50円上がる？）。良い・悪いや、議員の名前は書かない
+   */
+  items: { text: string; detail?: string; source: Source }[];
   /** 一般質問の予定。市の「一般質問について」のページから。until（YYYY-MM-DD、最後の日）を過ぎたら出さない */
-  questions?: { days: string; until: string; people: number; source: Source };
+  questions?: {
+    days: string;
+    until: string;
+    people: number;
+    /** 聞く予定のことから、くらしに近いものをいくつか */
+    about: string;
+    source: Source;
+  };
 }
 
 export const MEETINGS: Meeting[] = [

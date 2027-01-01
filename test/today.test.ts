@@ -31,8 +31,8 @@ it("議会の期間は新しい順で、確かめた日より前に終わる", (
 
 const source = { label: "", url: "" };
 const agenda = {
-  items: [{ text: "下水道の使用料を上げるか。", source }],
-  questions: { days: "11月26日・27日", until: "2026-11-27", people: 6, source },
+  items: [{ text: "下水道代、上がる？", source }],
+  questions: { days: "11月26日・27日", until: "2026-11-27", people: 6, about: "", source },
 };
 const upcoming = { plain: "次", official: "", start: "2026-11-25", end: "2026-12-17", agenda };
 
@@ -59,12 +59,12 @@ it("議案を書いていない議会では出さない。2つあれば、先に
   expect(talkingOn("2026-12-20", [later, upcoming])?.plain).toBe("その次");
 });
 
-it("決まる前の議案は3つまでで、「〜か。」と書く", () => {
+it("決まる前の議案は3つまでで、「〜？」と書く", () => {
   for (const { agenda } of MEETINGS) {
     if (!agenda) continue;
     expect(agenda.items.length).toBeLessThanOrEqual(3);
     for (const item of agenda.items) {
-      expect(item.text).toMatch(/か。$/);
+      expect(item.text).toMatch(/？$/);
       // この欄は開いた人の側で出すので、書き出しの「出さない言葉」の検査にかからない
       expect(item.text).not.toMatch(/AI|ＡＩ/);
     }
