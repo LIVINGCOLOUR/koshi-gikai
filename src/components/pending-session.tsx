@@ -18,7 +18,7 @@ export function PendingSession({ session }: { session: Pending }) {
             <h2 className="mb-2 text-sm text-sub">{group}</h2>
             <ul className="panel divide-y divide-line">
               {rows.map((item) => (
-                <li key={item.key} className="px-4 py-3">
+                <li key={item.key} id={item.slug} className="scroll-mt-4 px-4 py-3">
                   <b className="block leading-relaxed">{item.title}</b>
                   <span className="block text-sm text-sub">
                     {item.label}・{item.number}「{item.official}」

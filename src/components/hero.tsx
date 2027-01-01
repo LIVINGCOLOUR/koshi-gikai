@@ -18,7 +18,7 @@ export function Hero() {
         </div>
       </div>
       <div className="relative">
-        <p className="font-bold text-brand">{bill.session.plain}で、決まりました</p>
+        <p className="font-bold text-brand">{HERO.when}</p>
         <h1 className="mt-1 text-[2rem] leading-snug sm:text-5xl sm:leading-snug">
           {HERO.title.map((part) => (
             <span key={part} className="inline-block">
@@ -29,7 +29,8 @@ export function Hero() {
         <p className="mt-3">
           {HERO.text}
           {price &&
-            `月に${HERO.bagsPerMonth}枚使う家なら、1か月で${(price.after - price.before) * HERO.bagsPerMonth}円ふえます。`}
+            `月に${HERO.bagsPerMonth}枚使う家なら、月${(price.after - price.before) * HERO.bagsPerMonth}円ふえます。`}
+          {`${bill.session.plain}で決まりました（賛成${bill.votes.yes}人・反対${bill.votes.no}人）。`}
         </p>
         <Link
           href={`/bills/${bill.slug}/`}

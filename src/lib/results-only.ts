@@ -8,7 +8,8 @@ function toItem({ key, official, result, title }: ResultRow) {
   const shown = title ?? routineText(key, official)?.title;
   if (!label) throw new Error(`${key}: 結果の「${result}」を知りません`);
   if (!shown) throw new Error(`見出しがありません: ${key} ${official}`);
-  return { key, official, title: shown, label, number: readKey(key).number, group: groupOf(key, official) };
+  const { number, slug } = readKey(key);
+  return { key, slug, official, title: shown, label, number, group: groupOf(key, official) };
 }
 
 /** 賛否がまだ載っていない議会に、かならず添える注 */
@@ -17,11 +18,14 @@ export const VOTES_LATER = "いまは結果だけです。議員ごとの賛否�
 /** 賛否がまだ載っていない議会。新しい順 */
 export const PENDING = RESULTS_ONLY.map((session) => {
   const items = session.rows.map(toItem);
-  const picks = session.picks.map((key) => {
-    const hit = items.find((item) => item.key === key);
-    if (!hit) throw new Error(`${session.id}: トップに出す議案がありません: ${key}`);
-    return hit;
-  });
+  const picks = session.picks.map(({ keys, text }) => ({
+    text,
+    items: keys.map((key) => {
+      const hit = items.find((item) => item.key === key);
+      if (!hit) throw new Error(`${session.id}: トップに出す議案がありません: ${key}`);
+      return hit;
+    }),
+  }));
   return { ...session, items, picks };
 });
 export type PendingSession = (typeof PENDING)[number];

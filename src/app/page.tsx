@@ -16,12 +16,12 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Newest />
       <LifeList />
+      <Newest />
       <section className="mt-12">
         <h2 className="text-xl">{session.plain}で決まったこと</h2>
         <p className="mt-1 text-sub">
-          {bills.length}件を採決し、{bills.filter((b) => isSplit(b.votes)).length}件で賛否が割れました。
+          {bills.length}件のうち{bills.filter((b) => isSplit(b.votes)).length}件で、意見が割れました。
         </p>
         <ul className="mt-5 grid gap-4 sm:grid-cols-3">
           {PICKUPS.filter((bill) => bill.slug !== HERO.slug).map((bill) => (
@@ -62,9 +62,9 @@ function Pickup({ bill }: { bill: Bill }) {
 function Find() {
   return (
     <section className="mt-12">
-      <h2 className="text-xl">過去の議案を探す</h2>
+      <h2 className="text-xl">気になる言葉で探す</h2>
       <p className="mt-1 text-sub">
-        {SESSIONS.at(-1)?.session.year}年5月からの{BILLS.length}件を見られます。
+        {SESSIONS.at(-1)?.session.year}年5月からの{BILLS.length}件から探せます。
       </p>
       <form action="/search/" className="mt-3 flex gap-2">
         <input

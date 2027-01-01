@@ -29,14 +29,17 @@ it("結果だけの議会は、賛否のあるどの議会よりも新しく、�
   expect(newest.at(-1)).toBeGreaterThan(order(LATEST.session.name));
 });
 
-it("トップに出す議案は、市の一覧にある結果のまま出す", () => {
+it("トップに出す議案は、可決したものだけ。一覧で分からない中身を書かない", () => {
   const picks = PENDING.find((s) => s.id === "r8-4")?.picks ?? [];
-  expect(picks.map((p) => p.number)).toEqual([
-    "議案第102号",
-    "議案第101号",
-    "議案第88号",
-    "議案第79号",
-    "議案第92号",
+  expect(picks.map((p) => p.items.map((i) => i.slug))).toEqual([
+    ["g92", "g93"],
+    ["g102"],
+    ["g101"],
+    ["g88"],
+    ["g79"],
   ]);
-  for (const pick of picks) expect(pick.label).toBe("可決");
+  for (const { text, items } of picks) {
+    expect(text).not.toMatch(/円|ボーナス|上げ|下げ/);
+    for (const item of items) expect(item.label).toBe("可決");
+  }
 });
