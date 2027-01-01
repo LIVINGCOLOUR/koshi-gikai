@@ -1,62 +1,19 @@
-# みらい議会＠田川市
+# こうし議会のみかた
 
-> **本リポジトリについて**
->
-> 本リポジトリは、政党チームみらいが開発したオープンソースプロダクト
-> [team-mirai/mirai-gikai](https://github.com/team-mirai/mirai-gikai)（「みらい議会」、本家:
-> https://gikai.team-mir.ai/）を fork し、福岡県田川市議会向けにカスタマイズした
-> 「**みらい議会＠田川市**」です。
->
-> - 運営: 田川市政ラボ（連絡先: ugmyus@gmail.com）
-> - 改変日: 2026-07-12
-> - 本リポジトリは AGPL-3.0 ライセンスを継承しており、改変後のソースコードも
->   同ライセンスの下で公開しています。
-> - 本プロジェクトは有志団体「田川市政ラボ」による非公式の改変版であり、**政党チームみらいが運営・監修しているものではありません**。
+合志市議会（熊本県）で何が決まったか、どの議員が賛成・反対したかを、公式資料をもとにまとめる静的サイト。運営：合志市議会を読む会。
 
-
-## セットアップ
-
-```bash
-# Supabaseの起動
-npx supabase start
-
-# 環境変数の設定（必要に応じて.envの内容を変更してください）
-cp .env.example .env
-
-# パッケージインストール
-pnpm install
-
-# SupabaseのDB初期化, 開発用シードデータのセットアップ
-pnpm db:reset
-
-# サーバー起動
-pnpm dev
+```
+npm install
+npm run dev     # http://127.0.0.1:3460
+npm run check   # 型・lint・テスト・書き出し・出さない言葉の確かめ
 ```
 
-## マイグレーション
+## もとにしたもの
 
-```bash
-# マイグレーションファイル生成
-npx supabase migration new マイグレーション名
+[mirai-gikai-tagawa](https://github.com/Suuuisui/mirai-gikai-tagawa)（commit `c06c7f7`、2026-12-26）を、2027-01-01 に合志市向けに改変した。その元は [mirai-gikai](https://github.com/team-mirai/mirai-gikai)。データベース・管理画面・会話の機能・田川市のデータを外し、静的サイトに作り変えている。元の記録は git の履歴に残してある。
 
-# マイグレーション実行 & 型ファイル更新
-pnpm db:migrate
-```
+「市議会のしくみ」の5ページ（`src/app/council/`、`src/components/council/`、`src/data/council-guide.ts`）とトップの形（`src/components/{hero,today}.tsx`）は、[mirai-gikai-kasama](https://github.com/mirai-gikai-kasama-city/mirai-gikai-kasama)（commit `be86c14`、AGPL-3.0）の構成・図・文章をもとに、2027-01-01 に合志市の条例と資料の内容で作り直した。
 
-## Adminユーザーの作成
+ライセンスは AGPL-3.0（`LICENSE`）。このサイトは、政党チームみらいが運営しているものではない。守ることは `FORK_GUIDELINES.md`。
 
-1. Supabase Studio上で Authentication > Add User からユーザーを作成
-2. Supabase Studio上で以下のSQLを実行
-
-```sql
-UPDATE auth.users
-SET raw_app_meta_data = raw_app_meta_data || '{"roles": ["admin"]}'::jsonb
-WHERE email = '<1で作成したユーザーのemail>';
-```
-
-> [!NOTE]
-> 開発環境では、seedデータによって、`email: admin@example.com, password: admin123456` のAdminユーザーが作成されます。
-
-## Fork して独自サービスを運営する場合
-
-本リポジトリを fork して独自にサービスを運営する場合は、[Fork ガイドライン](./FORK_GUIDELINES.md) を確認してください。本家サービスとの混同防止のため、ロゴ・カラー・サービス名称などの変更が必要です。
+共有画像の文字は Noto Sans JP（SIL Open Font License、`assets/OFL.txt`）。
