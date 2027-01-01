@@ -1,8 +1,10 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import type { ReactNode } from "react";
 import { LogoMark } from "@/components/logo";
-import { BILLS, findBill, LATEST } from "@/lib/bills";
+import { HERO } from "@/data/life";
+import { BILLS, findBill } from "@/lib/bills";
 import { SITE } from "@/lib/site";
 import type { Bill } from "@/lib/types";
 import { resultOf, voteLabel } from "@/lib/votes";
@@ -11,16 +13,17 @@ import { resultOf, voteLabel } from "@/lib/votes";
 export const dynamic = "force-static";
 export const dynamicParams = false;
 export const generateStaticParams = () =>
-  ["home", ...BILLS.map((b) => b.slug)].map((name) => ({ file: `${name}.png` }));
+  ["top", "home", ...BILLS.map((b) => b.slug)].map((name) => ({ file: `${name}.png` }));
 
 const INK = "#1b2330";
+const WASH = "#ebeff8";
 const YES = "#24407a";
 const NO = "#b94a0c";
 
 export async function GET(_: Request, { params }: { params: Promise<{ file: string }> }) {
   const name = (await params).file.replace(/\.png$/, "");
   const font = await readFile(path.join(process.cwd(), "assets/NotoSansJP-Bold.otf"));
-  return new ImageResponse(<Card bill={name === "home" ? null : findBill(name)} />, {
+  return new ImageResponse(cardOf(name), {
     width: 1200,
     height: 630,
     fonts: [{ name: "Noto Sans JP", data: font, weight: 700 }],
@@ -32,8 +35,15 @@ function phrases(title: string): string[] {
   return title.match(/[^ぁ-ん、。]+[ぁ-んー]*[、。」]?|[ぁ-ん、。]+/g) ?? [title];
 }
 
-function Card({ bill }: { bill: Bill | null }) {
-  const title = bill?.title ?? "合志市の議会で決まったこと";
+/** top はトップだけ、home は議案のほかのページ（議員・質問など）に使う */
+function cardOf(name: string) {
+  if (name === "top") return <TopCard />;
+  if (name === "home") return <Card title="合志市の議会で決まったこと" foot={<HomeFoot />} />;
+  const bill = findBill(name);
+  return <Card title={bill.title} foot={<Votes bill={bill} />} />;
+}
+
+function Frame({ background, children }: { background: string; children: ReactNode }) {
   return (
     <div
       style={{
@@ -41,7 +51,7 @@ function Card({ bill }: { bill: Bill | null }) {
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        background: "#f7f4f0",
+        background,
         color: INK,
         padding: "64px 72px",
         justifyContent: "space-between",
@@ -52,6 +62,31 @@ function Card({ bill }: { bill: Bill | null }) {
         <LogoMark size={60} />
         <span style={{ marginLeft: 16 }}>{SITE.name}</span>
       </div>
+      {children}
+    </div>
+  );
+}
+
+/** トップの大きな見出しと同じ話。LINEの画面では小さく出るので、言葉を減らして字を大きくする */
+function TopCard() {
+  return (
+    <Frame background={WASH}>
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <span style={{ fontSize: 46, lineHeight: 1.3, color: YES }}>{HERO.when}</span>
+        {HERO.title.map((part, i) => (
+          <span key={part} style={{ fontSize: i ? 118 : 92, lineHeight: 1.2, whiteSpace: "nowrap" }}>
+            {part}
+          </span>
+        ))}
+      </div>
+      <div style={{ display: "flex", fontSize: 38 }}>{HERO.text}</div>
+    </Frame>
+  );
+}
+
+function Card({ title, foot }: { title: string; foot: ReactNode }) {
+  return (
+    <Frame background="#f7f4f0">
       <div
         style={{ display: "flex", flexWrap: "wrap", fontSize: title.length > 20 ? 66 : 76, lineHeight: 1.35 }}
       >
@@ -59,15 +94,13 @@ function Card({ bill }: { bill: Bill | null }) {
           <span key={phrase}>{phrase}</span>
         ))}
       </div>
-      {bill ? (
-        <Votes bill={bill} />
-      ) : (
-        <div
-          style={{ display: "flex", fontSize: 38 }}
-        >{`${LATEST.session.plain}・${LATEST.bills.length}件の賛成と反対`}</div>
-      )}
-    </div>
+      {foot}
+    </Frame>
   );
+}
+
+function HomeFoot() {
+  return <div style={{ display: "flex", fontSize: 38 }}>だれが賛成した？ だれが反対した？</div>;
 }
 
 function Votes({ bill }: { bill: Bill }) {

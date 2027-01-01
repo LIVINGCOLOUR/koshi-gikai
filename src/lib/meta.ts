@@ -5,7 +5,7 @@ interface Page {
   path: string;
   title?: string;
   description?: string;
-  /** /og/<image>.png。議案は slug、ほかは home */
+  /** /og/<image>.png。議案は slug、トップは top、ほかは home */
   image?: string;
 }
 
