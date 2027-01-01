@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { type MemberVote, MemberVotes } from "@/components/member-votes";
 import { ProfileCard } from "@/components/profile-card";
-import { QuestionCard } from "@/components/question";
+import { RecordSection } from "@/components/record-section";
 import { Sources } from "@/components/sources";
 import { FACTIONS_SOURCE, SEATS_SOURCE } from "@/data/council-seats";
 import { MEMBERS, type Member, plainName } from "@/data/members";
-import { QUESTIONS } from "@/data/questions/r8-3";
-import { dayori, ELECTION, QUESTION_LIST, RESULTS } from "@/data/sources";
-import { LATEST, SPLIT_BILLS } from "@/lib/bills";
+import { ELECTION, QUESTION_LISTS, RESULTS, SEATS_HISTORY } from "@/data/sources";
+import { SPLIT_BILLS } from "@/lib/bills";
 import { pageMeta } from "@/lib/meta";
 import { councilRoleOf } from "@/lib/profile";
 import { markOf, resultOf } from "@/lib/votes";
@@ -41,7 +40,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function MemberPage({ params }: Props) {
   const member = findMember((await params).id);
-  const question = QUESTIONS.find((q) => q.name === member.name);
   const votes = votesOf(member);
   const role = councilRoleOf(member.name);
   const asChair = SPLIT_BILLS.length - votes.length;
@@ -53,16 +51,7 @@ export default async function MemberPage({ params }: Props) {
         {role && <span className="ml-3 text-base font-normal text-sub">{role}</span>}
       </h1>
       <ProfileCard member={member} />
-      <section className="mt-8">
-        <h2 className="text-xl">{LATEST.session.plain}で市に聞いたこと</h2>
-        {question ? (
-          <QuestionCard question={question} showName={false} />
-        ) : (
-          <p className="mt-2">
-            一般質問をしていません。{plainName(member) === LATEST.session.chair && "議長です。"}
-          </p>
-        )}
-      </section>
+      <RecordSection member={member} />
       <section className="mt-10">
         <h2 className="text-xl">賛否が割れた議案</h2>
         <p className="mt-1 text-sm text-sub">
@@ -73,14 +62,7 @@ export default async function MemberPage({ params }: Props) {
         <MemberVotes votes={votes} />
       </section>
       <Sources
-        items={[
-          FACTIONS_SOURCE,
-          SEATS_SOURCE,
-          ...ELECTION,
-          dayori(LATEST.session.issue),
-          ...(question ? [QUESTION_LIST] : []),
-          RESULTS,
-        ]}
+        items={[FACTIONS_SOURCE, SEATS_SOURCE, ...SEATS_HISTORY, ...ELECTION, QUESTION_LISTS, RESULTS]}
       />
     </>
   );

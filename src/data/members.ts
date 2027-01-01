@@ -24,4 +24,4 @@ export const MEMBERS = [
 export type Member = (typeof MEMBERS)[number];
 
 /** 賛否一覧表の書き方（空きなし）にそろえた名前 */
-export const plainName = (member: Member) => member.name.replace(" ", "");
+export const plainName = (member: { name: string }) => member.name.replace(" ", "");

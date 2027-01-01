@@ -43,6 +43,17 @@ export const QUESTION_LIST: Source = {
   url: `${PAGE}325741/index.html`,
 };
 
+export const QUESTION_LISTS: Source = {
+  label: "定例会の一般質問の通告と結果（合志市議会）",
+  url: "https://www.city.koshi.lg.jp/gikai/list00810.html",
+};
+
+/** 前の構成表が付いている、臨時会の結果のページ */
+export const SEATS_HISTORY: Source[] = [
+  { label: "市議会構成表 2023年5月（第2回臨時会の結果、合志市議会）", url: `${PAGE}322488/index.html` },
+  { label: "市議会構成表 2025年5月（第1回臨時会の結果、合志市議会）", url: `${PAGE}324434/index.html` },
+];
+
 export const GOMI: Source = {
   label: "指定ごみ袋料金を改定します（合志市）",
   url: "https://www.city.koshi.lg.jp/kiji00325821/index.html",

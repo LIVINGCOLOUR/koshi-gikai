@@ -25,7 +25,9 @@ export function QuestionCard({ question, showName = true }: { question: Question
           </div>
         ))}
       </dl>
-      <p className="mt-4 text-sm text-sub">ほかの質問：{question.others.join("、")}</p>
+      {question.others.length > 0 && (
+        <p className="mt-4 text-sm text-sub">ほかの質問：{question.others.join("、")}</p>
+      )}
     </article>
   );
 }
