@@ -87,12 +87,6 @@ export const AUTONOMY_LAW: Source = {
   url: "https://laws.e-gov.go.jp/law/322AC0000000067",
 };
 
-/** 「市議会のしくみ」の5ページと、トップの形のもと */
-export const KASAMA: Source = {
-  label: "かさま議会ノート",
-  url: "https://kasama-gikai-note.jp/council",
-};
-
 export const COUNCIL_TABLE: Source = {
   label: "市議会構成表（合志市議会）",
   url: `${PAGE}318227/index.html`,

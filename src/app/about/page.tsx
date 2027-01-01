@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Out } from "@/components/out";
 import { Sources } from "@/components/sources";
-import { COUNCIL, dayori, GOMI, KASAMA, QUESTION_LIST, RESULTS } from "@/data/sources";
+import { COUNCIL, dayori, GOMI, QUESTION_LIST, RESULTS } from "@/data/sources";
 import { LATEST } from "@/lib/bills";
 import { pageMeta } from "@/lib/meta";
 import { SITE } from "@/lib/site";
@@ -41,11 +40,6 @@ export default function AboutPage() {
       <Part title="プログラムについて">
         <p>
           公開されているプログラム（AGPL-3.0）をもとに、合志市向けに大きく作り変えています。このサイトのプログラムも、同じ条件で公開します。
-        </p>
-        <p className="mt-3">
-          「市議会のしくみ」の5ページとトップの形は、
-          <Out href={KASAMA.url}>{KASAMA.label}</Out>
-          （AGPL-3.0）をもとに、2027年1月に合志市の内容で作り直しました。
         </p>
       </Part>
       <Sources items={[dayori(LATEST.session.issue), RESULTS, COUNCIL.minutes, QUESTION_LIST, GOMI]} />
