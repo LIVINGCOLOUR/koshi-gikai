@@ -19,8 +19,10 @@ export const RESULTS_ONLY: {
   period: string;
   source: Source;
   rows: ResultRow[];
-  /** トップに出す議案の番号。くらしや議員に関わるものを選ぶ。中身を足して書かない */
-  picks: string[];
+  /** トップの見出し。「〜に決まったこと」は、全部の議決の日がその月のときだけ使う */
+  heading: string;
+  /** トップに出す議案。くらしや議員に関わるものを選び、正式な名前から分かることだけを、ふだんの言葉で書く */
+  picks: { keys: string[]; text: string }[];
 }[] = [
   {
     id: "r8-4",
@@ -33,6 +35,13 @@ export const RESULTS_ONLY: {
       url: "https://www.city.koshi.lg.jp/gikai/kiji00326062/index.html",
     },
     rows: r8_4,
-    picks: ["議102", "議101", "議88", "議79", "議92"],
+    heading: "2026年12月に決まったこと",
+    picks: [
+      { keys: ["議92", "議93"], text: "市議や市長などの、報酬や給料のきまりを変えることに。" },
+      { keys: ["議102"], text: "御代志市民センターを、長く使うために工事することに。" },
+      { keys: ["議101"], text: "ユーパレス弁天を大きく直す工事の、契約を変えることに。" },
+      { keys: ["議88"], text: "「ふれあい館」の運営を任せる相手が、決まりました。" },
+      { keys: ["議79"], text: "下水道のきまりを変えることに。" },
+    ],
   },
 ];
