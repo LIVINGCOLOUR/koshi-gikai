@@ -57,7 +57,7 @@ function load(source: SessionVotes): { session: Session; bills: Bill[] } {
 export const SESSIONS = SESSION_VOTES.map(load);
 export const BILLS = SESSIONS.flatMap((s) => s.bills);
 
-/** トップに出す、いちばん新しい定例会 */
+/** 議員ごとの賛否がある中で、いちばん新しい定例会。結果だけの議会は lib/results-only.ts */
 export const LATEST = (() => {
   const hit = SESSIONS.find((s) => s.session.name.endsWith("定例会"));
   if (!hit) throw new Error("定例会がありません");

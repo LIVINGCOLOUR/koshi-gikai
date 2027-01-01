@@ -18,7 +18,7 @@ export function Hero() {
         </div>
       </div>
       <div className="relative">
-        <p className="font-bold text-brand">合志市議会で、決まりました</p>
+        <p className="font-bold text-brand">{bill.session.plain}で、決まりました</p>
         <h1 className="mt-1 text-[2rem] leading-snug sm:text-5xl sm:leading-snug">
           {HERO.title.map((part) => (
             <span key={part} className="inline-block">

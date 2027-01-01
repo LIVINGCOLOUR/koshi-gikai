@@ -26,7 +26,7 @@ export default function SessionsPage() {
                 <Link href={`/sessions/${s.id}/`} className="block px-4 py-3 hover:bg-wash">
                   <span className="block font-bold">{s.plain}</span>
                   <span className="text-sm text-sub">
-                    {s.name}・{s.items.length}件・結果だけ（賛否はまだ公開されていません）
+                    {s.name}・{s.items.length}件・結果だけ（賛否はこれから載せます）
                   </span>
                 </Link>
               </li>
