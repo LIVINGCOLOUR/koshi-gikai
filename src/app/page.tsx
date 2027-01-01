@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Hero } from "@/components/hero";
+import { TopHero } from "@/components/home/lead";
 import { LifeList } from "@/components/home/life-list";
 import { Menus } from "@/components/home/menus";
 import { Newest } from "@/components/home/newest";
@@ -16,9 +17,11 @@ export default function Home() {
   const { session, bills } = LATEST;
   return (
     <>
-      <Hero />
-      <Talking />
+      <TopHero>
+        <Hero />
+      </TopHero>
       <LifeList />
+      <Talking />
       <Newest />
       <section className="mt-12">
         <h2 className="text-xl">{session.plain}で決まったこと</h2>

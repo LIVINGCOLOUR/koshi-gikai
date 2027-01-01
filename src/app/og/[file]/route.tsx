@@ -3,9 +3,11 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import type { ReactNode } from "react";
 import { LogoMark } from "@/components/logo";
+import { MEETINGS } from "@/data/calendar";
 import { HERO } from "@/data/life";
 import { BILLS, findBill } from "@/lib/bills";
 import { SITE } from "@/lib/site";
+import { japanDate, leadWords, talkingOn } from "@/lib/today";
 import type { Bill } from "@/lib/types";
 import { resultOf, voteLabel } from "@/lib/votes";
 
@@ -67,19 +69,26 @@ function Frame({ background, children }: { background: string; children: ReactNo
   );
 }
 
+/** 絵は日付で勝手に替わらない。議会が始まった日と終わった日に、書き出し直す */
+function topWords() {
+  const meeting = talkingOn(japanDate(new Date()), MEETINGS);
+  return meeting?.lead ? { ...leadWords(meeting), text: "合志市の議会で、話し合っています。" } : HERO;
+}
+
 /** トップの大きな見出しと同じ話。LINEの画面では小さく出るので、言葉を減らして字を大きくする */
 function TopCard() {
+  const { when, title, text } = topWords();
   return (
     <Frame background={WASH}>
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <span style={{ fontSize: 46, lineHeight: 1.3, color: YES }}>{HERO.when}</span>
-        {HERO.title.map((part, i) => (
+        <span style={{ fontSize: 46, lineHeight: 1.3, color: YES }}>{when}</span>
+        {title.map((part, i) => (
           <span key={part} style={{ fontSize: i ? 118 : 92, lineHeight: 1.2, whiteSpace: "nowrap" }}>
             {part}
           </span>
         ))}
       </div>
-      <div style={{ display: "flex", fontSize: 38 }}>{HERO.text}</div>
+      <div style={{ display: "flex", fontSize: 38 }}>{text}</div>
     </Frame>
   );
 }
