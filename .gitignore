@@ -1,26 +1,13 @@
 node_modules
-
-# misc
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
 .DS_Store
-.vscode
-.claude/worktrees
-*.local.json
-
-# env files
 .env
 .env.*
 !.env.example
-
-# Cloud Run infra（秘密・鍵はコミットしない）
-# config.env / config.env.<env>（環境別）をまとめて除外（config.example.env は対象外）
-infra/cloud-run/config.env
-infra/cloud-run/config.env.*
-*-key.json
+.dev.vars
 .vercel
-.env*
-
-# visual-smoke のローカル実行成果物
-smoke-artifacts/
-
-# seed:csv が消去前に書き出す復元用スナップショット（回答等を含むため管理外）
-packages/seed/csv/.snapshots/
+CLAUDE.local.md
+__pycache__

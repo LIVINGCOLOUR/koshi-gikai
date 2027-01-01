@@ -1,0 +1,246 @@
+{
+  "id": "r7-2",
+  "name": "令和7年第2回定例会",
+  "period": "6月5日〜6月30日",
+  "issue": 78,
+  "voters": [
+    "中元緑",
+    "村上香織",
+    "大塚薫",
+    "永清和寛",
+    "辻藍",
+    "辻大二郎",
+    "後藤祐二",
+    "犬童正洋",
+    "澤田雄二",
+    "齋藤正昭",
+    "青山隆幸",
+    "西嶌隆博",
+    "後藤修一",
+    "濱元幸一郎",
+    "上田欣也",
+    "坂本武人",
+    "吉永健司",
+    "来海恵子"
+  ],
+  "chair": "青木照美",
+  "rows": [
+    {
+      "key": "議37",
+      "official": "合志市特別職等の非常勤職員の報酬及び費用弁償に関する条例の一部を改正する条例",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議38",
+      "official": "合志市特定教育・保育施設及び特定地域型保育事業の運営に関する基準を定める条例及び合志市家庭的保育事業等の設備及び運営に関する基準を定める条例の一部を改正する条例",
+      "result": "可",
+      "yes": 17,
+      "no": 1,
+      "unanimous": false,
+      "marks": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "key": "議39",
+      "official": "合志市水道事業給水条例の一部を改正する条例",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議40",
+      "official": "合志市下水道条例の一部を改正する条例",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議41",
+      "official": "令和7年度合志市一般会計補正予算(第2号)",
+      "result": "承",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議42",
+      "official": "令和7年度合志市国民健康保険特別会計補正予算(第1号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議43",
+      "official": "令和7年度合志市水道事業会計補正予算(第1号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議44",
+      "official": "令和7年度合志市下水道事業会計補正予算(第1号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議48",
+      "official": "令和7年度合志市一般会計補正予算(第3号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議36",
+      "official": "合志小学校放課後児童クラブ新築工事請負契約の締結",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議45",
+      "official": "合志楓の森小中学校増築機械設備工事請負変更契約の締結",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議46",
+      "official": "財産の無償譲渡",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議47",
+      "official": "財産の処分",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議49",
+      "official": "財産の取得",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議50",
+      "official": "財産の取得",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "同17",
+      "official": "合志市教育委員会委員の任命",
+      "result": "同",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "同18",
+      "official": "合志市副市長の選任",
+      "result": "同",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "同19",
+      "official": "合志市固定資産評価員の選任",
+      "result": "同",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "諮1",
+      "official": "人権擁護委員候補者の推薦につき意見を求めること",
+      "result": "適",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "諮2",
+      "official": "人権擁護委員候補者の推薦につき意見を求めること",
+      "result": "適",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "委提1",
+      "official": "「教育現場の地域格差是正を求める意見書」の提出",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議提2",
+      "official": "「地方消費者行政に対する恒久的な財源確保等を求める意見書」の提出",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    }
+  ]
+}

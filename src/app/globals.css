@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* 地は明るい生成り、読むものは白い面にのせる。賛成＝藍、反対＝だいだい（赤と緑の組は、見分けにくい人がいるため使わない） */
+@theme {
+  --color-ink: #1b2330;
+  --color-sub: #566072;
+  --color-line: #ddd6cb;
+  --color-page: #f7f4f0;
+  --color-wash: #eee9e1;
+  --color-brand: #24407a;
+  --color-yes: #24407a;
+  --color-no: #b94a0c;
+  --color-no-wash: #fdf1e9;
+  --color-yes-wash: #ebeff8;
+  --font-sans: var(--font-noto-sans-jp), "Hiragino Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-page);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.45;
+    font-weight: 700;
+    text-wrap: pretty;
+    word-break: auto-phrase;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility link {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 白い面。トップの札・一覧・説明は、全部これにのせる */
+@utility panel {
+  background: #fff;
+  border-radius: 1rem;
+  border: 1px solid var(--color-line);
+}

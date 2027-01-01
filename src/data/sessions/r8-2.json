@@ -1,0 +1,357 @@
+{
+  "id": "r8-2",
+  "name": "令和8年第2回定例会",
+  "period": "6月1日〜6月23日",
+  "issue": 82,
+  "voters": [
+    "中元緑",
+    "村上香織",
+    "大塚薫",
+    "永清和寛",
+    "辻藍",
+    "辻大二郎",
+    "後藤祐二",
+    "犬童正洋",
+    "澤田雄二",
+    "齋藤正昭",
+    "青山隆幸",
+    "西嶌隆博",
+    "後藤修一",
+    "濱元幸一郎",
+    "上田欣也",
+    "坂本武人",
+    "吉永健司",
+    "来海恵子"
+  ],
+  "chair": "青木照美",
+  "rows": [
+    {
+      "key": "議40",
+      "official": "合志市手数料徴収条例の一部を改正する条例",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議41",
+      "official": "合志市営住宅条例の一部を改正する条例",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議42",
+      "official": "令和8年度合志市一般会計補正予算(第1号)",
+      "result": "可",
+      "yes": 17,
+      "no": 1,
+      "unanimous": false,
+      "marks": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "key": "議43",
+      "official": "令和8年度合志市国民健康保険特別会計補正予算(第1号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議44",
+      "official": "令和8年度合志市水道事業会計補正予算(第1号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議45",
+      "official": "令和8年度合志市工業用水道事業会計補正予算(第1号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議46",
+      "official": "令和8年度合志市下水道事業会計補正予算(第1号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議51",
+      "official": "令和8年度合志市一般会計補正予算(第2号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議52",
+      "official": "令和8年度合志市工業団地整備事業特別会計補正予算(第1号)",
+      "result": "可",
+      "yes": 17,
+      "no": 1,
+      "unanimous": false,
+      "marks": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "key": "同1",
+      "official": "合志市固定資産評価審査委員会委員の選任",
+      "result": "同",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "同2",
+      "official": "合志市固定資産評価審査委員会委員の選任",
+      "result": "同",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "同3",
+      "official": "合志市教育委員会委員の任命",
+      "result": "同",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "諮1",
+      "official": "人権擁護委員候補者の推薦につき意見を求めること",
+      "result": "適",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議47",
+      "official": "合志市総合健康センター「ユーパレス弁天」の指定管理者の指定",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議48",
+      "official": "合志市道路線の廃止",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議49",
+      "official": "合志市道路線の認定",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議50",
+      "official": "菊陽町道路線の認定の承諾",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議53",
+      "official": "合志市総合健康センター「ユーパレス弁天」大規模改修工事請負契約の締結",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議54",
+      "official": "合生住宅建築工事請負契約の締結",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議55",
+      "official": "合志市恵楓園運動公園多目的グラウンド・進入路新設工事請負契約の締結",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議56",
+      "official": "合志市恵楓園運動公園グラウンド調整池設置工事請負契約の締結",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議57",
+      "official": "合志市恵楓園運動公園野球場新設工事請負契約の締結",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議58",
+      "official": "合志市恵楓園運動公園野球場設備・屋外トイレ設置工事請負契約の締結",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議59",
+      "official": "御代志市民センター講堂特定天井改修工事請負契約の締結",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議60",
+      "official": "財産の取得",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議61",
+      "official": "財産の処分",
+      "result": "可",
+      "yes": 17,
+      "no": 1,
+      "unanimous": false,
+      "marks": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "key": "議提1",
+      "official": "セミコンテクノパーク近隣における渋滞対策の強化に関する意見書",
+      "result": "可",
+      "yes": 17,
+      "no": 1,
+      "unanimous": false,
+      "marks": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "key": "議提2",
+      "official": "すべてのケアラーに対する包括的な支援と法的枠組みの整備を求める意見書",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    }
+  ]
+}

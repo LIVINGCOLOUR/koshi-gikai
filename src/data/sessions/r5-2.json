@@ -1,0 +1,201 @@
+{
+  "id": "r5-2",
+  "name": "令和5年第2回定例会",
+  "period": "6月19日〜7月13日",
+  "issue": 70,
+  "voters": [
+    "中元緑",
+    "村上香織",
+    "大塚薫",
+    "永清和寛",
+    "辻藍",
+    "辻大二郎",
+    "後藤祐二",
+    "犬童正洋",
+    "齋藤正昭",
+    "青山隆幸",
+    "西嶌隆博",
+    "濱元幸一郎",
+    "上田欣也",
+    "青木照美",
+    "坂本武人",
+    "吉永健司",
+    "来海恵子",
+    "澤田雄二"
+  ],
+  "chair": "後藤修一",
+  "rows": [
+    {
+      "key": "議38",
+      "official": "合志市手数料徴収条例の一部を改正する条例",
+      "result": "可",
+      "yes": 17,
+      "no": 1,
+      "unanimous": false,
+      "marks": [
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "no",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes",
+        "yes"
+      ]
+    },
+    {
+      "key": "議39",
+      "official": "合志市重度心身障害者医療費助成に関する条例の一部を改正する条例",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議40",
+      "official": "合志市水道事業給水条例の一部を改正する条例",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議41",
+      "official": "合志市下水道条例の一部を改正する条例",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議42",
+      "official": "令和5年度合志市一般会計補正予算(第3号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議43",
+      "official": "令和5年度合志市水道事業会計補正予算(第1号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議44",
+      "official": "令和5年度合志市工業用水道事業会計補正予算(第1号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議45",
+      "official": "令和5年度合志市下水道事業会計補正予算(第1号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議48",
+      "official": "令和5年度合志市下水道事業会計補正予算(第2号)",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議46",
+      "official": "合志市道路線の廃止",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議47",
+      "official": "合志市道路線の認定",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議49",
+      "official": "令和5年度西合志南小学校普通教室棟増築建築工事請負契約の締結",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "議50",
+      "official": "合志市総合センター文化会館改修工事請負変更契約の締結",
+      "result": "可",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "同2",
+      "official": "合志市固定資産評価審査委員会委員の選任",
+      "result": "同",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "同3",
+      "official": "合志市固定資産評価審査委員会委員の選任",
+      "result": "同",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "同4",
+      "official": "合志市教育委員会委員の任命",
+      "result": "同",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    },
+    {
+      "key": "諮1",
+      "official": "人権擁護委員候補者の推薦につき意見を求めること",
+      "result": "適",
+      "yes": 18,
+      "no": 0,
+      "unanimous": true,
+      "marks": []
+    }
+  ]
+}
