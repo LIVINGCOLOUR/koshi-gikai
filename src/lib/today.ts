@@ -12,6 +12,19 @@ export function statusOn(today: string, meetings: Meeting[], checkedUntil: strin
   return today <= checkedUntil ? "closed" : "unknown";
 }
 
+/** きょうの時点で、まだ決まっていない議案がある議会。終わりの日を過ぎたら出さない */
+export function talkingOn(today: string, meetings: Meeting[]) {
+  const meeting = meetings.findLast((m) => m.agenda && today <= m.end);
+  if (!meeting?.agenda) return null;
+  const { items, questions } = meeting.agenda;
+  return {
+    ...meeting,
+    items,
+    questions: questions && today <= questions.until ? questions : undefined,
+    phase: today < meeting.start ? "soon" : today < meeting.end ? "now" : "last",
+  } as const;
+}
+
 /** 2026-11-25 → 11月25日 */
 export function monthDay(date: string) {
   const [, month, day] = date.split("-").map(Number);

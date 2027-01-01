@@ -3,6 +3,7 @@ import { Hero } from "@/components/hero";
 import { LifeList } from "@/components/home/life-list";
 import { Menus } from "@/components/home/menus";
 import { Newest } from "@/components/home/newest";
+import { Talking } from "@/components/home/talking";
 import { Today } from "@/components/today";
 import { VoteSummary } from "@/components/votes";
 import { HERO } from "@/data/life";
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Talking />
       <LifeList />
       <Newest />
       <section className="mt-12">
