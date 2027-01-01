@@ -3,7 +3,7 @@ import { HERO, LIFE } from "@/data/life";
 import { MEMBERS } from "@/data/members";
 import { findBill } from "@/lib/bills";
 
-const ALL = [HERO, ...LIFE];
+const ALL = [HERO, { ...HERO.row, slug: HERO.slug }, ...LIFE];
 const numbers = (text: string) => text.match(/\d[\d,]*/g) ?? [];
 
 it("トップの言葉の行き先は、可決した議案で、説明がある", () => {

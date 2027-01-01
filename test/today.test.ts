@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { CHECKED_UNTIL, MEETINGS } from "@/data/calendar";
-import { japanDate, monthDay, statusOn, talkingOn } from "@/lib/today";
+import { japanDate, leadWords, monthDay, statusOn, talkingOn } from "@/lib/today";
 
 const meetings = [{ plain: "", official: "", start: "2026-11-25", end: "2026-12-17" }];
 const on = (day: string) => statusOn(day, meetings, "2027-01-20");
@@ -47,6 +47,22 @@ it("話し合い中の欄は、始まる前から終わりの日まで出し、�
   ]);
 });
 
+it("大きな見出しを入れ替えるのは、lead を書いた議会の、始まりの日から終わりの日まで", () => {
+  const led = { ...upcoming, agenda: { ...agenda, lead: true } };
+  const lead = (day: string) => talkingOn(day, [led])?.lead;
+  expect(["2026-11-24", "2026-11-25", "2026-12-17", "2026-12-18"].map(lead)).toEqual([
+    false,
+    true,
+    true,
+    undefined,
+  ]);
+  expect(talkingOn("2026-12-01", [upcoming])?.lead).toBe(false);
+  expect(leadWords({ ...led, items: agenda.items })).toEqual({
+    when: "12月17日に決まる予定",
+    title: ["下水道代、", "上がる？"],
+  });
+});
+
 it("一般質問の予定は、最後の日を過ぎたら消す", () => {
   const people = (day: string) => talkingOn(day, [upcoming])?.questions?.people;
   expect([people("2026-11-27"), people("2026-11-28")]).toEqual([6, undefined]);
@@ -62,7 +78,14 @@ it("議案を書いていない議会では出さない。2つあれば、先に
 it("決まる前の議案は3つまでで、「〜？」と書く", () => {
   for (const { agenda } of MEETINGS) {
     if (!agenda) continue;
+    expect(agenda.items.length).toBeGreaterThan(0);
     expect(agenda.items.length).toBeLessThanOrEqual(3);
+    if (agenda.lead) {
+      // LINEで送ったときの絵からはみ出さない長さ
+      const { title } = leadWords({ end: "2026-12-17", items: agenda.items });
+      expect(title.length).toBeLessThanOrEqual(2);
+      for (const part of title) expect(part.length).toBeLessThanOrEqual(9);
+    }
     for (const item of agenda.items) {
       expect(item.text).toMatch(/？$/);
       // この欄は開いた人の側で出すので、書き出しの「出さない言葉」の検査にかからない

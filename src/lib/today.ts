@@ -16,13 +16,22 @@ export function statusOn(today: string, meetings: Meeting[], checkedUntil: strin
 export function talkingOn(today: string, meetings: Meeting[]) {
   const meeting = meetings.findLast((m) => m.agenda && today <= m.end);
   if (!meeting?.agenda) return null;
-  const { items, questions } = meeting.agenda;
+  const { items, questions, lead } = meeting.agenda;
   return {
     ...meeting,
     items,
+    lead: Boolean(lead) && meeting.start <= today,
     questions: questions && today <= questions.until ? questions : undefined,
     phase: today < meeting.start ? "soon" : today < meeting.end ? "now" : "last",
   } as const;
+}
+
+/** 話し合い中の議案を大きな見出しにするときの言葉。画面と、LINEで送ったときの絵で同じものを使う */
+export function leadWords({ end, items }: { end: string; items: { text: string }[] }) {
+  return {
+    when: `${monthDay(end)}に決まる予定`,
+    title: (items[0]?.text ?? "").split(/(?<=、)/),
+  };
 }
 
 /** 2026-11-25 → 11月25日 */
