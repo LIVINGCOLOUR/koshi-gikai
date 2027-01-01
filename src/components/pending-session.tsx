@@ -1,5 +1,5 @@
 import { Sources } from "@/components/sources";
-import type { PendingSession as Pending } from "@/lib/results-only";
+import { type PendingSession as Pending, VOTES_LATER } from "@/lib/results-only";
 import { GROUPS } from "@/lib/types";
 
 /** 結果だけが分かっている議会。議員ごとの賛否が出たら、ほかの議会と同じ画面に替わる */
@@ -10,9 +10,7 @@ export function PendingSession({ session }: { session: Pending }) {
       <p className="mt-2 text-sub">
         {session.name}（{session.period}）。{session.items.length}件を採決しました。
       </p>
-      <p className="panel mt-4 p-4">
-        議員ごとの賛否は、まだ公開されていません。市議会だよりに載ったら、くわしい説明と一緒に足します。
-      </p>
+      <p className="panel mt-4 p-4">{VOTES_LATER}公開されたら、くわしい説明と一緒に載せます。</p>
       {GROUPS.map((group) => {
         const rows = session.items.filter((item) => item.group === group);
         return rows.length ? (

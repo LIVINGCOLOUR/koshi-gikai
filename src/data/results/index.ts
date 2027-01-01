@@ -19,6 +19,8 @@ export const RESULTS_ONLY: {
   period: string;
   source: Source;
   rows: ResultRow[];
+  /** トップに出す議案の番号。くらしや議員に関わるものを選ぶ。中身を足して書かない */
+  picks: string[];
 }[] = [
   {
     id: "r8-4",
@@ -31,5 +33,6 @@ export const RESULTS_ONLY: {
       url: "https://www.city.koshi.lg.jp/gikai/kiji00326062/index.html",
     },
     rows: r8_4,
+    picks: ["議102", "議101", "議88", "議79", "議92"],
   },
 ];

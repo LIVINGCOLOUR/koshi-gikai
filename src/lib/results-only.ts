@@ -11,6 +11,17 @@ function toItem({ key, official, result, title }: ResultRow) {
   return { key, official, title: shown, label, number: readKey(key).number, group: groupOf(key, official) };
 }
 
-/** 賛否がまだ出ていない議会。新しい順 */
-export const PENDING = RESULTS_ONLY.map((session) => ({ ...session, items: session.rows.map(toItem) }));
+/** 賛否がまだ載っていない議会に、かならず添える注 */
+export const VOTES_LATER = "いまは結果だけです。議員ごとの賛否は未だ未公開です。";
+
+/** 賛否がまだ載っていない議会。新しい順 */
+export const PENDING = RESULTS_ONLY.map((session) => {
+  const items = session.rows.map(toItem);
+  const picks = session.picks.map((key) => {
+    const hit = items.find((item) => item.key === key);
+    if (!hit) throw new Error(`${session.id}: トップに出す議案がありません: ${key}`);
+    return hit;
+  });
+  return { ...session, items, picks };
+});
 export type PendingSession = (typeof PENDING)[number];
