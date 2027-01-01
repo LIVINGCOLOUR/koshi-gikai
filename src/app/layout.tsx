@@ -16,7 +16,7 @@ const notoSansJP = Noto_Sans_JP({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  ...pageMeta({ path: "/", image: "home" }),
+  ...pageMeta({ path: "/", image: "top" }),
   icons: { icon: "/icon.svg" },
 };
 
