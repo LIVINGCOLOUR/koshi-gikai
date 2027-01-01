@@ -1,3 +1,5 @@
+import type { Source } from "./sources";
+
 // 議会の期間。市議会の「定例会のお知らせ」が出たら足す（新しい順）
 export interface Meeting {
   plain: string;
@@ -5,6 +7,15 @@ export interface Meeting {
   /** YYYY-MM-DD */
   start: string;
   end: string;
+  /** 決まる前の議案。書くと、終わりの日までトップに「話し合っています」の欄が出る */
+  agenda?: Agenda;
+}
+
+export interface Agenda {
+  /** くらしに近いものを3つまで。「〜するか。」で終え、良い・悪いや、議員の名前は書かない */
+  items: { text: string; source: Source }[];
+  /** 一般質問の予定。市の「一般質問について」のページから。until（YYYY-MM-DD、最後の日）を過ぎたら出さない */
+  questions?: { days: string; until: string; people: number; source: Source };
 }
 
 export const MEETINGS: Meeting[] = [
