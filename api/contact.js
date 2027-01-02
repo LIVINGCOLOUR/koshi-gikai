@@ -11,7 +11,7 @@ const answer = (status, error) =>
 
 async function askTurnstile(env, token, ip) {
   if (typeof token !== "string" || !token || token.length > 2048) return null;
-  const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
+  const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET.trim(), response: token });
   if (ip) body.set("remoteip", ip);
   const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
     method: "POST",
@@ -46,12 +46,16 @@ async function toForm(env, mail) {
 }
 
 // 通らなかった訳を記録する。鍵のまちがいは送る人には直せないので、「開き直して」と言わない
-function refuse(checked) {
+function refuse(checked, env) {
   const codes = checked?.["error-codes"] ?? [];
   const { action, hostname } = checked ?? {};
   console.error("人の確かめが通りません", JSON.stringify({ codes, action, hostname }));
   const wrongKey = codes.some((code) => code.endsWith("input-secret"));
-  return wrongKey ? answer(503, "server") : answer(403, "human");
+  if (!wrongKey) return answer(403, "human");
+  const key = env.TURNSTILE_SECRET.trim(); // 鍵そのものは出さず、取り違えを見分ける手がかりだけを残す
+  const isSiteKey = key === env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  console.error("秘密の鍵が違います", JSON.stringify({ length: key.length, isSiteKey }));
+  return answer(503, "server");
 }
 
 export async function handle(request, env) {
@@ -72,7 +76,7 @@ export async function handle(request, env) {
   if (!mail) return answer(400, "input");
   try {
     const checked = await askTurnstile(env, input.token, request.headers.get("x-real-ip"));
-    if (!isHuman(checked, new URL(request.url).hostname)) return refuse(checked);
+    if (!isHuman(checked, new URL(request.url).hostname)) return refuse(checked, env);
     const able = await canReceive(domainOf(mail.reply), lookup).catch(() => "unknown"); // 調べる側の不調で、まともな人を止めない
     if (able === "no") return answer(422, "mail");
     await toForm(env, mail);
