@@ -85,7 +85,7 @@ function Find() {
       </form>
       <p className="mt-3">
         <Link href="/sessions/" className="link font-bold">
-          議会ごとに見る
+          決まったことを、議会ごとに見る
         </Link>
       </p>
     </section>
