@@ -7,16 +7,16 @@ import { isSplit } from "@/lib/votes";
 
 export const metadata: Metadata = pageMeta({
   path: "/sessions/",
-  title: "議会ごとに見る",
-  description: "2023年5月からの合志市議会を、開かれた議会ごとに見られます。",
+  title: "決まったこと",
+  description: "合志市議会で決まったことを、2023年5月から、議会ごとに見られます。",
 });
 
 export default function SessionsPage() {
   const years = [...new Set([...PENDING.map((s) => s.year), ...SESSIONS.map((s) => s.session.year)])];
   return (
     <>
-      <h1 className="text-2xl sm:text-3xl">議会ごとに見る</h1>
-      <p className="mt-2 text-sub">2023年5月から、いまの議員の任期の分です。</p>
+      <h1 className="text-2xl sm:text-3xl">決まったこと</h1>
+      <p className="mt-2 text-sub">議会ごとに見られます。2023年5月から、いまの議員の任期の分です。</p>
       {years.map((year) => (
         <section key={year} className="mt-8">
           <h2 className="mb-2 text-lg">{year}年</h2>
