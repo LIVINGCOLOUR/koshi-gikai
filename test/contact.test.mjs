@@ -125,3 +125,24 @@ test("受け口：通るときだけ、フォームに1回送る", async (t) => 
 test("受け口：フォームが受け取らなければ、送れたと言わない", async (t) => {
   for (const form of [302, 400, 500]) assert.equal((await call(t, { form })).status, 502);
 });
+test("秘密の鍵：まわりの空白を落として使い、違うときも鍵そのものは記録に出さない", async (t) => {
+  const logs = [];
+  let used;
+  t.mock.method(console, "error", (...a) => logs.push(a.join(" ")));
+  t.mock.method(globalThis, "fetch", async (_, o) => {
+    used = o.body.get("secret");
+    return Response.json({ success: false, "error-codes": ["invalid-input-secret"] });
+  });
+  const request = new Request("https://koshi-gikai.vercel.app/api/contact", {
+    method: "POST",
+    body: JSON.stringify({ ...good, token: "t" }),
+  });
+  await handle(request, {
+    ...env,
+    TURNSTILE_SECRET: " himitsu\n",
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: "himitsu",
+  });
+  assert.equal(used, "himitsu");
+  assert.match(logs.join("\n"), /"length":7,"isSiteKey":true/);
+  assert.doesNotMatch(logs.join("\n"), /himitsu/);
+});
