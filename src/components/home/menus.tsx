@@ -7,7 +7,7 @@ const MENUS = [
     label: "くわしく調べる",
     items: [
       { href: "/search/", title: "議案を探す" },
-      { href: "/sessions/", title: "議会ごとの結果" },
+      { href: "/sessions/", title: "決まったこと" },
       { href: "/questions/", title: "議員が市に聞いたこと" },
       { href: "/members/", title: "議員の一覧" },
     ],
