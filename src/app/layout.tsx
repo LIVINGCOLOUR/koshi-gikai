@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   // Google の Search Console で、このサイトの持ち主だと示す印。消すと、登録が外れる
   verification: { google: "EO83gXk37qloipIvv2xoPQvETZzeMrMz1OozlNExaL8" },
   metadataBase: new URL(SITE.url),
-  ...pageMeta({ path: "/", image: "top" }),
+  ...pageMeta({ path: "/", image: "top", searchTitle: "合志市議会で決まったこと・議員の賛否" }),
   icons: { icon: "/icon.svg" },
 };
 

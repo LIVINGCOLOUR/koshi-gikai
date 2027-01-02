@@ -8,6 +8,7 @@ import { isSplit } from "@/lib/votes";
 export const metadata: Metadata = pageMeta({
   path: "/sessions/",
   title: "決まったこと",
+  searchTitle: "合志市議会の結果（議会ごと）",
   description: "合志市議会で決まったことを、2023年5月から、議会ごとに見られます。",
 });
 

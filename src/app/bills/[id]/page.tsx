@@ -5,11 +5,11 @@ import { Sources } from "@/components/sources";
 import { Reasons, VoteDetail, VoteSummary } from "@/components/votes";
 import { REASONS } from "@/data/reasons";
 import { COUNCIL, dayori, RESULTS } from "@/data/sources";
+import { billDescription, billSearchTitle } from "@/lib/bill-meta";
 import { BILLS, findBill, relatedBill } from "@/lib/bills";
 import { pageMeta } from "@/lib/meta";
 import { SITE } from "@/lib/site";
 import type { Bill, Price } from "@/lib/types";
-import { resultOf, voteLabel } from "@/lib/votes";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -21,7 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({
     path: `/bills/${bill.slug}/`,
     title: bill.title,
-    description: `${resultOf(bill.votes).label}（${voteLabel(bill.votes)}）。${bill.lead}`,
+    searchTitle: billSearchTitle(bill),
+    description: billDescription(bill),
     image: bill.slug,
   });
 }
