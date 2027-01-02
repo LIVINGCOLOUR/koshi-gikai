@@ -111,6 +111,8 @@ test("受け口：通るときだけ、フォームに1回送る", async (t) => 
   assert.equal((await call(t, { mx: "down" })).status, 200);
   const stop = [
     [{ turnstile: { success: false } }, 403],
+    [{ turnstile: { success: false, "error-codes": ["timeout-or-duplicate"] } }, 403],
+    [{ turnstile: { success: false, "error-codes": ["invalid-input-secret"] } }, 503],
     [{ input: good }, 403],
     [{ mx: { Status: 3 } }, 422],
     [{ input: "{" }, 400],
