@@ -76,6 +76,7 @@ export function ContactForm() {
         data-sitekey={SITE.turnstileKey}
         data-action="contact"
         data-language="ja"
+        data-theme="light"
       />
       <p role="alert" className="font-bold text-no">
         {state.kind === "error" && state.message}

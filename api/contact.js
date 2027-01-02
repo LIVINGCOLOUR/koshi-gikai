@@ -45,6 +45,15 @@ async function toForm(env, mail) {
   if (r.status !== 200) throw new Error(`form ${r.status}`);
 }
 
+// 通らなかった訳を記録する。鍵のまちがいは送る人には直せないので、「開き直して」と言わない
+function refuse(checked) {
+  const codes = checked?.["error-codes"] ?? [];
+  const { action, hostname } = checked ?? {};
+  console.error("人の確かめが通りません", JSON.stringify({ codes, action, hostname }));
+  const wrongKey = codes.some((code) => code.endsWith("input-secret"));
+  return wrongKey ? answer(503, "server") : answer(403, "human");
+}
+
 export async function handle(request, env) {
   const missing = NEEDED.filter((k) => !env[k]);
   if (missing.length) {
@@ -62,13 +71,8 @@ export async function handle(request, env) {
   const mail = clean(input);
   if (!mail) return answer(400, "input");
   try {
-    if (
-      !isHuman(
-        await askTurnstile(env, input.token, request.headers.get("x-real-ip")),
-        new URL(request.url).hostname,
-      )
-    )
-      return answer(403, "human");
+    const checked = await askTurnstile(env, input.token, request.headers.get("x-real-ip"));
+    if (!isHuman(checked, new URL(request.url).hostname)) return refuse(checked);
     const able = await canReceive(domainOf(mail.reply), lookup).catch(() => "unknown"); // 調べる側の不調で、まともな人を止めない
     if (able === "no") return answer(422, "mail");
     await toForm(env, mail);
