@@ -29,13 +29,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return pageMeta({
       path: `/sessions/${id}/`,
       title: `${early.plain}（${early.name}）`,
-      description: `${early.name}で採決した${early.items.length}件の結果です。`,
+      searchTitle: `合志市 ${early.plain}の結果（${early.name}）`,
+      description: `合志市議会の${early.name}で採決した${early.items.length}件の結果です。`,
     });
   const { session, bills } = find(id);
   return pageMeta({
     path: `/sessions/${session.id}/`,
     title: `${session.plain}（${session.name}）`,
-    description: `${session.name}で採決した${bills.length}件の結果と、議員の賛否です。`,
+    searchTitle: `合志市 ${session.plain}の結果と賛否（${session.name}）`,
+    description: `合志市議会の${session.name}で採決した${bills.length}件の結果と、議員の賛否です。`,
   });
 }
 

@@ -8,7 +8,11 @@ import { LATEST } from "@/lib/bills";
 import { pageMeta } from "@/lib/meta";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = pageMeta({ path: "/about/", title: "このサイトについて" });
+export const metadata: Metadata = pageMeta({
+  path: "/about/",
+  title: "このサイトについて",
+  description: "「こうし議会のみかた」に載せていること、もとにした資料、運営についてまとめました。",
+});
 
 export default function AboutPage() {
   return (

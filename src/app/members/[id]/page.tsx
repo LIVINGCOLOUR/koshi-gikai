@@ -34,7 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({
     path: `/members/${id}/`,
     title: `${name}議員の会派・賛否・質問`,
-    description: `2023年5月からの議会での、${name}議員の賛否と質問、会派や経歴です。`,
+    searchTitle: `${name}議員（合志市議会）の会派・賛否・質問`,
+    description: `2023年5月からの合志市議会での、${name}議員の賛否と質問、会派や経歴です。`,
   });
 }
 

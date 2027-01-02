@@ -9,7 +9,8 @@ import { pageMeta } from "@/lib/meta";
 export const metadata: Metadata = pageMeta({
   path: "/questions/",
   title: "議員が市に聞いたこと",
-  description: `${LATEST.session.plain}で、議員が市に質問したことと、市の答えです。`,
+  searchTitle: "合志市議会の一般質問：議員が市に聞いたこと",
+  description: `合志市の${LATEST.session.plain}で、議員が市に質問したことと、市の答えです。`,
 });
 
 export default function QuestionsPage() {

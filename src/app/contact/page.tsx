@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
 import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = pageMeta({ path: "/contact/", title: "お問い合わせ" });
+export const metadata: Metadata = pageMeta({
+  path: "/contact/",
+  title: "お問い合わせ",
+  description: "「こうし議会のみかた」への、間違いの指摘やお問い合わせの窓口です。",
+});
 
 export default function ContactPage() {
   return (

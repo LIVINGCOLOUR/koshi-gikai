@@ -7,6 +7,7 @@ import { pageMeta } from "@/lib/meta";
 export const metadata: Metadata = pageMeta({
   path: "/search/",
   title: "議案を探す",
+  searchTitle: "合志市議会の議案を探す",
   description: "2023年5月からの合志市議会の議案を、言葉とテーマで探せます。",
 });
 
