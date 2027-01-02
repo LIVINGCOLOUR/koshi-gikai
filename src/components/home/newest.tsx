@@ -11,9 +11,10 @@ export function Newest() {
     <section className="mt-12">
       <h2 className="text-xl">{newest.heading}</h2>
       <ul className="mt-3 divide-y divide-line border-y border-line">
-        {newest.picks.map(({ text, items }) => (
+        {newest.picks.map(({ text, when, items }) => (
           <RowLink key={text} href={`${href}#${items[0]?.slug}`}>
             <b className="block leading-relaxed">{text}</b>
+            {when && <span className="block text-sm text-sub">{when}</span>}
           </RowLink>
         ))}
       </ul>
