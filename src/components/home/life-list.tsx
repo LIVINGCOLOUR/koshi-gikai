@@ -9,7 +9,7 @@ export function LifeList() {
     <section className="mt-10">
       <h2 className="text-xl">あなたのくらしに近いのは？</h2>
       <p className="mt-1 text-sub">学校も、道路も、証明書も。身近なことが、市議会で決まっています。</p>
-      <ul className="panel mt-4 divide-y divide-line overflow-hidden">
+      <ul className="mt-4 divide-y divide-line border-y border-line">
         <WhenLead>
           <Row {...HERO.row} slug={HERO.slug} />
         </WhenLead>

@@ -95,7 +95,7 @@ function TopCard() {
 
 function Card({ title, foot }: { title: string; foot: ReactNode }) {
   return (
-    <Frame background="#f7f4f0">
+    <Frame background="#fff">
       <div
         style={{ display: "flex", flexWrap: "wrap", fontSize: title.length > 20 ? 66 : 76, lineHeight: 1.35 }}
       >
