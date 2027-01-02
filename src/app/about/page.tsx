@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Out } from "@/components/out";
 import { Sources } from "@/components/sources";
 import { COUNCIL, dayori, GOMI, QUESTION_LIST, RESULTS } from "@/data/sources";
 import { LATEST } from "@/lib/bills";
@@ -41,6 +42,12 @@ export default function AboutPage() {
         <p>
           公開されているプログラム（AGPL-3.0）をもとに、合志市向けに大きく作り変えています。このサイトのプログラムも、同じ条件で公開します。
         </p>
+        {/* AGPL-3.0 の第13条で必須。使う人がプログラムを手に入れられるように、消さない */}
+        {SITE.sourceUrl && (
+          <p className="mt-3">
+            <Out href={SITE.sourceUrl}>このサイトのプログラムを見る</Out>
+          </p>
+        )}
         {/* FORK_GUIDELINES.md で表示が必須の1文。消さない */}
         <p className="mt-3">これは政党チームみらいが運営しているものではありません。</p>
       </Part>

@@ -15,13 +15,6 @@ export function Footer() {
         </nav>
         <p className="mt-3">運営：{SITE.operator}</p>
         <p>合志市や合志市議会の公式サイトではありません。</p>
-        {SITE.sourceUrl && (
-          <p>
-            <a href={SITE.sourceUrl} className="link">
-              ソースコード（AGPL-3.0）
-            </a>
-          </p>
-        )}
       </div>
     </footer>
   );
