@@ -1,3 +1,4 @@
+import { From } from "@/components/home/from";
 import { Sources } from "@/components/sources";
 import { type PendingSession as Pending, VOTES_LATER } from "@/lib/results-only";
 import { GROUPS } from "@/lib/types";
@@ -20,6 +21,12 @@ export function PendingSession({ session }: { session: Pending }) {
               {rows.map((item) => (
                 <li key={item.key} id={item.slug} className="scroll-mt-4 px-4 py-3">
                   <b className="block leading-relaxed">{item.title}</b>
+                  {item.note && (
+                    <>
+                      <p>{item.note.text}</p>
+                      <From source={item.note.source} />
+                    </>
+                  )}
                   <span className="block text-sm text-sub">
                     {item.label}・{item.number}「{item.official}」
                   </span>

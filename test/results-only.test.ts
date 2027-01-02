@@ -15,8 +15,11 @@ it("賛否を載せた議会は、結果だけの一覧に残さない", () => {
   for (const s of PENDING) expect(done).not.toContain(s.id);
 });
 
-it("市の一覧で分からない中身（金額・ボーナス・値上げ）を、見出しに書かない", () => {
-  for (const item of PENDING.flatMap((s) => s.items)) expect(item.title).not.toMatch(/円|ボーナス|上げ|下げ/);
+it("市の一覧で分からない中身（金額・ボーナス・値上げ）を、資料なしで見出しに書かない", () => {
+  // 確かめた資料（note）がある議案だけは、書いてよい。その資料へのリンクが画面に出る
+  const items = PENDING.flatMap((s) => s.items);
+  for (const item of items.filter((i) => !i.note)) expect(item.title).not.toMatch(/円|ボーナス|上げ|下げ/);
+  for (const { note } of items) if (note) expect(note.source.url).toMatch(/^https:/);
 });
 
 it("結果だけの議会は、賛否のあるどの議会よりも新しく、先頭が最新になっている", () => {
@@ -32,14 +35,15 @@ it("結果だけの議会は、賛否のあるどの議会よりも新しく、�
 it("トップに出す議案は、可決したものだけ。一覧で分からない中身を書かない", () => {
   const picks = PENDING.find((s) => s.id === "r8-4")?.picks ?? [];
   expect(picks.map((p) => p.items.map((i) => i.slug))).toEqual([
+    ["g79"],
     ["g92", "g93"],
     ["g102"],
     ["g101"],
     ["g88"],
-    ["g79"],
   ]);
   for (const { text, items } of picks) {
-    expect(text).not.toMatch(/円|ボーナス|上げ|下げ/);
+    // 金額や上げ下げを書けるのは、確かめた資料（note）がある議案だけ
+    if (!items.some((item) => item.note)) expect(text).not.toMatch(/円|ボーナス|上げ|下げ/);
     for (const item of items) expect(item.label).toBe("可決");
   }
 });
