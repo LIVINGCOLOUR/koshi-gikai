@@ -15,6 +15,8 @@ const notoSansJP = Noto_Sans_JP({
 });
 
 export const metadata: Metadata = {
+  // Google の Search Console で、このサイトの持ち主だと示す印。消すと、登録が外れる
+  verification: { google: "EO83gXk37qloipIvv2xoPQvETZzeMrMz1OozlNExaL8" },
   metadataBase: new URL(SITE.url),
   ...pageMeta({ path: "/", image: "top" }),
   icons: { icon: "/icon.svg" },
