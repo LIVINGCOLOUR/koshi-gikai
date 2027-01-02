@@ -9,9 +9,8 @@ export function Newest() {
   const href = `/sessions/${newest.id}/`;
   return (
     <section className="mt-12">
-      <p className="text-sm font-bold text-brand">いちばん新しい議会</p>
       <h2 className="text-xl">{newest.heading}</h2>
-      <ul className="panel mt-4 divide-y divide-line overflow-hidden">
+      <ul className="mt-3 divide-y divide-line border-y border-line">
         {newest.picks.map(({ text, items }) => (
           <RowLink key={text} href={`${href}#${items[0]?.slug}`}>
             <b className="block leading-relaxed">{text}</b>

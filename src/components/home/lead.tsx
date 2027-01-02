@@ -13,7 +13,7 @@ export function TopHero({ children }: { children: ReactNode }) {
   if (!meeting?.lead || !top) return children;
   const { when, title } = leadWords(meeting);
   return (
-    <HeroFrame when={when} title={title}>
+    <HeroFrame when={when} title={title} mark>
       <p className="mt-3">
         {top.detail}
         {meeting.phase === "last"

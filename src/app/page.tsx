@@ -4,6 +4,7 @@ import { TopHero } from "@/components/home/lead";
 import { LifeList } from "@/components/home/life-list";
 import { Menus } from "@/components/home/menus";
 import { Newest } from "@/components/home/newest";
+import { RowLink } from "@/components/home/row-link";
 import { Talking } from "@/components/home/talking";
 import { Today } from "@/components/today";
 import { VoteSummary } from "@/components/votes";
@@ -28,9 +29,9 @@ export default function Home() {
         <p className="mt-1 text-sub">
           {bills.length}件のうち{bills.filter((b) => isSplit(b.votes)).length}件で、意見が割れました。
         </p>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-3">
-          {PICKUPS.filter((bill) => bill.slug !== HERO.slug).map((bill) => (
-            <Pickup key={bill.slug} bill={bill} />
+        <ul className="mt-4 divide-y divide-line border-y border-line">
+          {PICKUPS.filter((bill) => bill.slug !== HERO.slug).map((bill, i) => (
+            <Pickup key={bill.slug} bill={bill} large={i === 0} />
           ))}
         </ul>
         <p className="mt-4">
@@ -50,17 +51,16 @@ export default function Home() {
   );
 }
 
-function Pickup({ bill }: { bill: Bill }) {
+/** いちばん上の1件だけを大きく、説明つきで出す */
+function Pickup({ bill, large }: { bill: Bill; large: boolean }) {
   return (
-    <li>
-      <Link href={`/bills/${bill.slug}/`} className="panel flex h-full flex-col p-5 hover:border-brand">
-        <h3 className="text-lg">{bill.title}</h3>
-        <p className="mt-2 mb-4 text-sm leading-relaxed text-sub">{bill.lead}</p>
-        <div className="mt-auto">
-          <VoteSummary bill={bill} />
-        </div>
-      </Link>
-    </li>
+    <RowLink href={`/bills/${bill.slug}/`}>
+      <h3 className={large ? "text-2xl" : "text-base"}>{bill.title}</h3>
+      {large && <p className="mt-2 text-sub">{bill.lead}</p>}
+      <div className={large ? "mt-4" : "mt-2"}>
+        <VoteSummary bill={bill} />
+      </div>
+    </RowLink>
   );
 }
 

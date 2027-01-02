@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
-/* 地は明るい生成り、読むものは白い面にのせる。賛成＝藍、反対＝だいだい（赤と緑の組は、見分けにくい人がいるため使わない） */
+/* 地は白。まとまりは、箱でなく線と余白で分ける。賛成＝藍、反対＝だいだい（赤と緑の組は、見分けにくい人がいるため使わない） */
 @theme {
   --color-ink: #1b2330;
   --color-sub: #566072;
-  --color-line: #ddd6cb;
-  --color-page: #f7f4f0;
-  --color-wash: #eee9e1;
+  --color-line: #d8dce3;
+  --color-page: #fff;
+  --color-wash: #f1f3f6;
   --color-brand: #24407a;
   --color-yes: #24407a;
   --color-no: #b94a0c;
@@ -51,7 +51,7 @@
   text-underline-offset: 3px;
 }
 
-/* 白い面。トップの札・一覧・説明は、全部これにのせる */
+/* 線で囲んだ面。トップの一覧には使わない（同じ箱が並ぶと、どれが大事か分からないため） */
 @utility panel {
   background: #fff;
   border-radius: 1rem;
